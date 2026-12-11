@@ -12,19 +12,28 @@ pipeline {
             steps {
                 bat '''
                     echo Checking Docker...
-                    docker version
+                    if not defined DOCKER_CLI_EXE exit /b 1
+                    "%DOCKER_CLI_EXE%" version
+                    if errorlevel 1 exit /b 1
 
                     echo Checking Git...
                     git --version
+                    if errorlevel 1 exit /b 1
 
                     echo Checking AWS CLI...
-                    "C:\\Users\\Timossilo\\AppData\\Local\\Programs\\Amazon\\AWSCLIV2\\aws.exe" --version
+                    if not defined AWS_CLI_EXE exit /b 1
+                    "%AWS_CLI_EXE%" --version
+                    if errorlevel 1 exit /b 1
 
                     echo Checking Kubernetes...
-                    "C:\\Users\\Timossilo\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\kubectl.exe" version --client
+                    if not defined KUBECTL_EXE exit /b 1
+                    "%KUBECTL_EXE%" version --client
+                    if errorlevel 1 exit /b 1
 
                     echo Checking Helm...
-                    "C:\\Users\\Timossilo\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Helm.Helm_Microsoft.Winget.Source_8wekyb3d8bbwe\\windows-amd64\\helm.exe" version --short
+                    if not defined HELM_EXE exit /b 1
+                    "%HELM_EXE%" version --short
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
@@ -33,7 +42,9 @@ pipeline {
             steps {
                 bat '''
                     if not exist src\\app\\chart\\shopops-values.yaml exit /b 1
-                    if not exist terraform\\environments\\dev\\eks exit /b 1
+                    if not exist terraform\\environments\\dev\\eks\\main.tf exit /b 1
+                    if not exist terraform\\modules\\eks\\main.tf exit /b 1
+
                     echo ShopOps project files verified.
                 '''
             }
