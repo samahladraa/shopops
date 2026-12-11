@@ -1,0 +1,4 @@
+# Keep Maven Wrapper scripts compatible with Linux containers
+/src/ui/mvnw text eol=lf
+/src/cart/mvnw text eol=lf
+/src/orders/mvnw text eol=lf
