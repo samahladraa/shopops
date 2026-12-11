@@ -1,0 +1,43 @@
+
+output "vpc_id" {
+  description = "ShopOps VPC ID"
+  value       = module.vpc.vpc_id
+}
+
+output "public_subnet_ids" {
+  description = "ShopOps public subnet IDs"
+  value       = module.vpc.public_subnet_ids
+}
+
+output "availability_zones" {
+  description = "Availability Zones"
+  value       = module.vpc.availability_zones
+}
+
+output "ecr_repository_urls" {
+  description = "ECR repository URLs"
+  value       = module.ecr.repository_urls
+}
+output "dynamodb_carts_table_name" {
+  value = module.dynamodb.carts_table_name
+}
+
+output "dynamodb_incidents_table_name" {
+  value = module.dynamodb.incidents_table_name
+}
+
+output "eks_cluster_name" {
+  value = module.eks.cluster_name
+}
+
+output "eks_cluster_endpoint" {
+  value = module.eks.cluster_endpoint
+}
+
+output "eks_cluster_version" {
+  value = module.eks.cluster_version
+}
+
+output "eks_node_group_name" {
+  value = module.eks.node_group_name
+}

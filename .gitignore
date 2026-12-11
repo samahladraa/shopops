@@ -2,7 +2,9 @@
 *.tfvars
 .terraform
 *.tfstate*
+# Ignore lock files except Terraform provider lock files
 *.lock.hcl
+!.terraform.lock.hcl
 *.log
 .vscode
 reports
@@ -40,3 +42,16 @@ screenshots
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Secrets and local variables
+*.tfvars
+*.tfvars.json
+*.pem

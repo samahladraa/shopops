@@ -1,0 +1,24 @@
+cart:
+  image:
+    repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/carts
+    tag: latest
+
+catalog:
+  image:
+    repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/catalog
+    tag: latest
+
+checkout:
+  image:
+    repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/checkout
+    tag: latest
+
+orders:
+  image:
+    repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/orders
+    tag: latest
+
+ui:
+  image:
+    repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/ui
+    tag: latest
