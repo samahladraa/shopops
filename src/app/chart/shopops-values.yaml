@@ -1,24 +1,24 @@
 cart:
   image:
     repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/carts
-    tag: latest
+    tag: build-20261212-01
 
 catalog:
   image:
     repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/catalog
-    tag: latest
+    tag: build-20261212-01
 
 checkout:
   image:
     repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/checkout
-    tag: latest
+    tag: build-20261212-01
 
 orders:
   image:
     repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/orders
-    tag: latest
+    tag: build-20261212-01
 
 ui:
   image:
     repository: 680674375749.dkr.ecr.us-east-1.amazonaws.com/shopops/ui
-    tag: latest
+    tag: build-20261212-01
